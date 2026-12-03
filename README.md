@@ -25,11 +25,11 @@ glance, nothing cropped or hidden:
    `DEC 3, 2026`.
 3. **The wallet address in full** — `0x8ebed153319250b4f34a001dc4e78a68029040cd`,
    monospace, split over two lines so every character stays readable.
-4. **One first-check-in line** (135 characters):
+4. **One first-check-in line** (140 characters):
 
    > Day one, Dec 3: first check-in done before my morning coffee,
-   > badge on the profile, and a reminder set to be back tomorrow
-   > for day two.
+   > badge on the profile, and tomorrow's alarm already set - day
+   > two, here I come.
 
 ## Run it
 

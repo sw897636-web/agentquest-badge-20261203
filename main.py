@@ -232,6 +232,15 @@ class Canvas:
     def text_centered(self, cx, y, s, text, color):
         self.text(cx - self.text_width(s, text) // 2, y, s, text, color)
 
+    def text_bold(self, x, y, s, text, color):
+        # Faux bold: draw the text twice, the second copy shifted
+        # right by a couple of pixels, so strokes read thicker at
+        # small/thumbnail sizes without changing the layout.
+        off = max(1, s // 3)
+        self.text(x, y, s, text, color)
+        self.text(x + off, y, s, text, color)
+        return x + self.text_width(s, text) + off
+
 
 def wrap_text(text, max_chars):
     """Greedy word wrap; returns a list of lines, each <= max_chars."""
@@ -276,8 +285,8 @@ def write_png(path, canvas):
 # ------------------------------------------------------------------ layout
 WALLET = '0x8ebed153319250b4f34a001dc4e78a68029040cd'
 LINE = ('Day one, Dec 3: first check-in done before my morning coffee, '
-        'badge on the profile, and a reminder set to be back tomorrow '
-        'for day two.')
+        'badge on the profile, and tomorrow\'s alarm already set - '
+        'day two, here I come.')
 
 
 def build():
@@ -339,9 +348,11 @@ def build():
     c.rect(52, 524, 920, 176, PANEL)
     c.outline(52, 524, 920, 176, BORDER, 3)
     c.text(76, 546, 4, 'WALLET ADDRESS', CYAN)
-    c.text(972 - c.text_width(3, 'EVM'), 552, 3, 'EVM', MUTED)
-    c.text(76, 592, 6, WALLET[:21], WHITE)
-    c.text(76, 644, 6, WALLET[21:], WHITE)
+    # 24px right padding inside the panel (same as the left margin),
+    # so the label ends clear of the panel border.
+    c.text(948 - c.text_width(3, 'EVM'), 552, 3, 'EVM', MUTED)
+    c.text_bold(76, 592, 6, WALLET[:21], WHITE)
+    c.text_bold(76, 644, 6, WALLET[21:], WHITE)
 
     # ---- first check-in line panel ----
     c.rect(52, 724, 920, 226, PANEL)
